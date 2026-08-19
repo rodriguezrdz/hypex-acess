@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Fundos */
+  --color-ink-950: #04060c;
+  --color-ink-900: #070b14;
+  --color-ink-850: #090e19;
+  --color-ink-800: #0b1120;
+  --color-ink-700: #111a2e;
+
+  /* Painéis / cards */
+  --color-panel-900: #0a101d;
+  --color-panel-800: #0d1526;
+
+  /* Azul elétrico (acento) */
+  --color-electric-300: #8fd0ff;
+  --color-electric-400: #4cc3ff;
+  --color-electric-500: #2e9bff;
+  --color-electric-600: #1d7be8;
+  --color-electric-700: #1659b4;
+
+  /* Azul escuro profundo */
+  --color-deep-600: #123b80;
+  --color-deep-700: #0e2c61;
+  --color-deep-800: #0a1e45;
+
+  /* Textos */
+  --color-mist-100: #e8eef5;
+  --color-mist-300: #c3cddb;
+  --color-mist-500: #8b98ab;
+  --color-mist-600: #64748b;
+
+  /* Sombras / glow */
+  --shadow-glow: 0 0 22px rgba(46, 155, 255, 0.32);
+  --shadow-glow-soft: 0 0 46px rgba(46, 155, 255, 0.18);
+  --shadow-card: 0 18px 44px -18px rgba(0, 0, 0, 0.65);
+
+  /* Animações utilitárias */
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 14s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 5s ease-in-out infinite;
+  --animate-scroll-dot: scroll-dot 2.2s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.95;
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes scroll-dot {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    70% {
+      transform: translateY(14px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-mist-300 antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(46, 155, 255, 0.32);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-electric-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Scrollbar discreta */
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink-950);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-700);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-deep-700);
+  }
+}
+
+/* ---------- Utilitários custom ---------- */
+
+/* Vidro fosco moderado */
+@utility glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.015)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Grid tecnológico */
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+@utility bg-grid-fade {
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    black 30%,
+    transparent 100%
+  );
+}
+
+/* Texto com gradiente sutil */
+@utility text-gradient {
+  background: linear-gradient(100deg, #f4f8ff 0%, #a8d7ff 55%, #5ec3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Borda gradiente para cards em hover */
+@utility border-gradient-hover {
+  position: relative;
+}
+
+/* Linha de destaque nos cards */
+@utility hairline {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+/* ---------- Acessibilidade: reduzir movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
